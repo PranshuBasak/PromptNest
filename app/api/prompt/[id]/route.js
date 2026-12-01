@@ -3,9 +3,10 @@ import { connectionToDB } from "@utils/database";
 
 export const GET = async (request, { params }) => {
     try {
+        const { id } = await params;
         await connectionToDB()
 
-        const prompt = await Prompt.findById(params.id).populate("creator")
+        const prompt = await Prompt.findById(id).populate("creator")
         if (!prompt) return new Response("Prompt Not Found", { status: 404 });
 
         return new Response(JSON.stringify(prompt), { status: 200 })
@@ -19,10 +20,11 @@ export const PATCH = async (request, { params }) => {
     const { prompt, tag } = await request.json();
 
     try {
+        const { id } = await params;
         await connectionToDB();
 
         // Find the existing prompt by ID
-        const existingPrompt = await Prompt.findById(params.id);
+        const existingPrompt = await Prompt.findById(id);
 
         if (!existingPrompt) {
             return new Response("Prompt not found", { status: 404 });
@@ -42,10 +44,11 @@ export const PATCH = async (request, { params }) => {
 
 export const DELETE = async (request, { params }) => {
     try {
+        const { id } = await params;
         await connectionToDB();
 
         // Find the prompt by ID and remove it
-        await Prompt.findByIdAndDelete(params.id);
+        await Prompt.findByIdAndDelete(id);
 
         return new Response("Prompt deleted successfully", { status: 200 });
     } catch (error) {
